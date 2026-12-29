@@ -1,7 +1,7 @@
 resource "aws_subnet" "public-1" {
   vpc_id            = aws_vpc.main.id
-  cidr_block        = "172.16.1.0/24"
-  availability_zone = "eu-north-1a"
+  cidr_block        = var.public-1_subnet_cidr
+  availability_zone = var.az_a
   tags = {
     Name = "public-1"
   }
@@ -9,8 +9,8 @@ resource "aws_subnet" "public-1" {
 }
 resource "aws_subnet" "private-1" {
   vpc_id            = aws_vpc.main.id
-  cidr_block        = "172.16.2.0/24"
-  availability_zone = "eu-north-1b"
+  cidr_block        = var.private-1_subnet_cidr
+  availability_zone = var.az_b
   tags = {
     Name = "private-1"
   }
@@ -18,8 +18,8 @@ resource "aws_subnet" "private-1" {
 }
 resource "aws_subnet" "public-2" {
   vpc_id            = aws_vpc.main.id
-  cidr_block        = "172.16.3.0/24"
-  availability_zone = "eu-north-1a"
+  cidr_block        = var.public-2_subnet_cidr
+  availability_zone = var.az_a
   tags = {
     Name = "public-2"
   }
@@ -27,8 +27,8 @@ resource "aws_subnet" "public-2" {
 }
 resource "aws_subnet" "private-2" {
   vpc_id            = aws_vpc.main.id
-  cidr_block        = "172.16.4.0/24"
-  availability_zone = "eu-north-1b"
+  cidr_block        = var.private-2_subnet_cidr
+  availability_zone = var.az_b
   tags = {
     Name = "private-2"
   }
