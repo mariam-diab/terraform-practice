@@ -4,6 +4,9 @@ resource "aws_route_table" "public" {
     cidr_block = var.route_cidr
     gateway_id = aws_internet_gateway.igw.id
   }
+  tags = {
+    Name = "${terraform.workspace}-public-rt"
+  }
 
 }
 resource "aws_route_table_association" "pub1" {

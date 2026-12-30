@@ -5,7 +5,7 @@ resource "aws_instance" "ec2-public1" {
   associate_public_ip_address = true
 
   tags = {
-    Name = "EC2-public1"
+    Name = "${terraform.workspace}-EC2-public1"
   }
 }
 
@@ -16,7 +16,7 @@ resource "aws_instance" "ec2-private1" {
   associate_public_ip_address = false
 
   tags = {
-    Name = "EC2-private1"
+    Name = "${terraform.workspace}-EC2-private1"
   }
 }
 
@@ -27,7 +27,7 @@ resource "aws_instance" "ec2-public2" {
   associate_public_ip_address = true
 
   tags = {
-    Name = "EC2-public2"
+    Name = "${terraform.workspace}-EC2-public2"
   }
 }
 
@@ -38,6 +38,6 @@ resource "aws_instance" "ec2-private2" {
   associate_public_ip_address = false
 
   tags = {
-    Name = "EC2-private2"
+    Name = "${terraform.workspace}-EC2-private2"
   }
 }
